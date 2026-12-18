@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Four CRAP Principles of Web Design</title>
+<meta name="claude:search" content="An educational web page explaining the four CRAP design principles (Contrast, Repetition, Alignment, Proximity). It has an interactive sample flyer where each principle can be switched on or off to see its effect, plus a table evaluating the impact on visual appearance and usability. Similar to a basic visual design principles lesson.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&display=swap">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#FBF3EA; --surface:#FFFAF5; --ink:#4A2335; --muted:#7A5563; --line:#EBD3CF;
+  --brand:#C2386F; --brand-ink:#FFFFFF; --hi:#F7B6CC;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#241520; --surface:#32202C; --ink:#FBE9EF; --muted:#D3B2BF; --line:#5A3A4B;
+    --brand:#F58CB3; --brand-ink:#2A1420; --hi:#C2386F;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#241520; --surface:#32202C; --ink:#FBE9EF; --muted:#D3B2BF; --line:#5A3A4B;
+  --brand:#F58CB3; --brand-ink:#2A1420; --hi:#C2386F; color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:radial-gradient(900px 500px at 90% -5%,color-mix(in srgb,var(--hi) 55%,transparent),transparent),radial-gradient(700px 520px at 0% 35%,color-mix(in srgb,var(--brand) 14%,transparent),transparent),var(--bg);color:var(--ink);font-family:"Lexend",system-ui,Arial,sans-serif;line-height:1.7;font-size:1rem}
+a{color:var(--brand)}
+:focus-visible{outline:3px solid var(--brand);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+header{padding:56px 0 32px;border-bottom:2px solid var(--ink)}
+header h1{margin:0 0 12px;font-size:clamp(2rem,5vw,3.1rem);font-weight:800;line-height:1.2}
+header p{margin:0;max-width:58ch;color:var(--muted);font-size:1.1rem}
+.letters{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.letters a{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border:2px solid var(--ink);border-radius:6px;text-decoration:none;color:var(--ink);font-weight:600}
+.letters a:hover{background:var(--hi);color:#13213C;border-color:#13213C}
+.letters b{font-size:1.2rem}
+
+main{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:48px;padding:40px 0 20px;align-items:start}
+@media (max-width:860px){main{grid-template-columns:1fr}}
+
+.principle{padding:0 0 28px;margin:0 0 28px;border-bottom:1px solid var(--line)}
+.principle h2{margin:0 0 6px;font-size:1.6rem;font-weight:800}
+.principle p{margin:6px 0;max-width:60ch}
+.principle strong{font-weight:600;background:linear-gradient(transparent 60%,color-mix(in srgb,var(--hi) 55%,transparent) 60%)}
+.principle ul{margin:6px 0;padding-inline-start:22px;max-width:60ch}
+
+aside{position:sticky;top:calc(16px + env(safe-area-inset-top,0px))}
+@media (max-width:860px){aside{position:static}}
+aside h2{margin:0 0 4px;font-size:1.2rem;font-weight:800}
+aside > p{margin:0 0 12px;color:var(--muted);font-size:.92rem;line-height:1.6}
+.toggles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.toggles button{font:inherit;font-size:.9rem;font-weight:600;padding:6px 8px;border-radius:6px;border:2px solid var(--ink);background:var(--surface);color:var(--ink);cursor:pointer}
+.toggles button[aria-pressed="true"]{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+.toggles button.all{grid-column:1/-1;border-style:dashed}
+#status{margin:12px 0 0;font-size:.9rem;font-weight:600;min-height:4.5em;line-height:1.6}
+
+/* Sample flyer (fixed light colors: it is a paper sample) */
+.flyer{background:linear-gradient(160deg,#FFFFFF,#FFEFF4 70%,#F9E3D2);color:#4A2335;border:1px solid #F0C9D6;border-radius:16px;box-shadow:0 24px 40px -18px rgba(194,56,111,.55);transform-style:preserve-3d;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .15s ease-out;padding:24px;display:flex;flex-direction:column;gap:var(--out);--in:6px;--out:28px;min-height:420px}
+.flyer .g{display:flex;flex-direction:column;gap:var(--in)}
+.flyer h3{margin:0;font-size:1.8rem;font-weight:800;line-height:1.2;color:#4A2335}
+.flyer p{margin:0;font-size:1rem;color:#6b4455;line-height:1.6}
+.flyer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--in);align-items:flex-start}
+.flyer li{padding:4px 14px;border:2px solid #D6457E;border-radius:999px;background:#FFE3EC;font-weight:600;font-size:.92rem}
+.flyer button{font:inherit;font-weight:800;border:0;border-radius:6px;padding:8px 22px;background:#C2386F;color:#fff;box-shadow:0 4px 0 #8E2450;align-self:flex-start;cursor:default}
+.flyer .note{font-size:.88rem}
+
+.flyer[data-p="off"]{--in:22px;--out:22px}
+
+.flyer[data-c="off"] h3{font-size:1rem;font-weight:400;color:#8a8a8a}
+.flyer[data-c="off"] p,.flyer[data-c="off"] li{color:#8a8a8a}
+.flyer[data-c="off"] button{background:#e1e1e1;color:#9a9a9a;font-weight:400}
+.flyer[data-c="off"] li{border-color:#ccc;background:#f3f3f3}
+
+.flyer[data-r="off"] li:nth-child(1){font-family:"Courier New",monospace;border-radius:0;background:#FFE7A0;border-color:#b58900}
+.flyer[data-r="off"] li:nth-child(2){font-family:Georgia,serif;font-style:italic;border:0;border-bottom:3px double #c0392b;border-radius:0;background:none}
+.flyer[data-r="off"] li:nth-child(3){font-weight:800;border-radius:12px 0;background:#d6f5d6;border-color:#2e7d32}
+
+.flyer[data-a="off"] h3{text-align:center}
+.flyer[data-a="off"] .sub{text-align:right}
+.flyer[data-a="off"] ul{align-items:center}
+.flyer[data-a="off"] .note{text-align:center}
+.flyer[data-a="off"] button{align-self:flex-end}
+
+/* 3D + color layer */
+header h1{display:inline-block;transform-origin:left center;transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .15s ease-out;text-shadow:1px 1px 0 #F7B6CC,2px 2px 0 #F1A3BF,3px 3px 0 #EA90B2,4px 4px 0 #E37DA5,6px 9px 14px rgba(74,35,53,.25)}
+.letters a{background:var(--surface);box-shadow:0 4px 0 var(--ink);transition:transform .1s,box-shadow .1s}
+.letters a:hover{transform:translateY(2px);box-shadow:0 2px 0 var(--ink)}
+.toggles button{box-shadow:0 4px 0 color-mix(in srgb,var(--ink) 35%,transparent);transition:transform .1s,box-shadow .1s}
+.toggles button[aria-pressed="true"]{transform:translateY(3px);box-shadow:0 1px 0 color-mix(in srgb,var(--ink) 35%,transparent)}
+.principle{--tone:var(--brand);background:var(--surface);border:1px solid var(--line);border-top:6px solid var(--tone);border-radius:16px;padding:22px 26px;margin:0 0 26px;box-shadow:0 18px 28px -18px rgba(194,56,111,.5);transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .15s ease-out}
+#contrast{--tone:#C2386F}#repetition{--tone:#E87FA6}#alignment{--tone:#D9A27E}#proximity{--tone:#F2B8C6}
+.flyer .g1{transform:translateZ(34px)}.flyer .g2{transform:translateZ(18px)}.flyer .g3{transform:translateZ(46px)}
+th{background:var(--brand);color:var(--brand-ink)}
+tbody tr:nth-child(even){background:color-mix(in srgb,var(--hi) 22%,transparent)}
+.conclusion{border-radius:0 16px 16px 0;background:linear-gradient(135deg,color-mix(in srgb,var(--hi) 45%,var(--surface)),var(--surface))}
+.eval{padding:36px 0 8px}
+.eval h2{font-size:1.7rem;font-weight:800;margin:0 0 6px}
+.eval > p{margin:0 0 16px;color:var(--muted);max-width:70ch}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:640px}
+th,td{padding:12px 14px;text-align:start;vertical-align:top;border-bottom:1px solid var(--line);font-size:.95rem;line-height:1.6}
+th{background:var(--ink);color:var(--bg);font-weight:600}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:800;white-space:nowrap}
+
+.conclusion{margin:36px 0 0;padding:22px 24px;border-inline-start:6px solid var(--hi);background:var(--surface)}
+.conclusion h2{margin:0 0 6px;font-size:1.3rem;font-weight:800}
+.conclusion p{margin:0;max-width:70ch}
+footer{padding:28px 0 40px;color:var(--muted);font-size:.9rem}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <h1 class="tilt" data-tilt="4">The Four CRAP Principles<br>of Web Design</h1>
+  <p>Four simple principles that make any page look better and easier to use. Try the sample on the side: switch each principle on and off and see the difference.</p>
+  <nav class="letters" aria-label="Principles">
+   <a href="#contrast"><b>C</b> Contrast</a>
+   <a href="#repetition"><b>R</b> Repetition</a>
+   <a href="#alignment"><b>A</b> Alignment</a>
+   <a href="#proximity"><b>P</b> Proximity</a>
+   <a href="#eval">Impact evaluation</a>
+  </nav>
+ </div>
+</header>
+
+<div class="wrap">
+<main>
+ <div>
+  <section class="principle tilt" id="contrast">
+   <h2>Contrast</h2>
+   <p><strong>Meaning:</strong> Important elements should look clearly different from the rest, in size, color, or weight.</p>
+   <p><strong>How to apply it:</strong></p>
+   <ul>
+    <li>A big, bold heading above normal text.</li>
+    <li>A button in a strong color that stands out from the background.</li>
+    <li>Dark text on a light background (or the reverse), never grey on grey.</li>
+   </ul>
+   <p><strong>Effect:</strong> The eye knows what to read first and what to click, without thinking.</p>
+  </section>
+
+  <section class="principle tilt" id="repetition">
+   <h2>Repetition</h2>
+   <p><strong>Meaning:</strong> The same design elements (colors, fonts, shapes) repeat across the whole page.</p>
+   <p><strong>How to apply it:</strong></p>
+   <ul>
+    <li>One style for all subheadings.</li>
+    <li>The same button shape on every page.</li>
+    <li>A small, fixed set of colors and fonts.</li>
+   </ul>
+   <p><strong>Effect:</strong> The page feels like one unit, and users learn what buttons and links look like once, then recognize them everywhere.</p>
+  </section>
+
+  <section class="principle tilt" id="alignment">
+   <h2>Alignment</h2>
+   <p><strong>Meaning:</strong> Every element is connected to another by an invisible line, so nothing is placed randomly.</p>
+   <p><strong>How to apply it:</strong></p>
+   <ul>
+    <li>Align text to the same edge throughout (left, in English).</li>
+    <li>Use the same margin for all elements.</li>
+    <li>Avoid mixing left, center, and right alignment on the same page.</li>
+   </ul>
+   <p><strong>Effect:</strong> The page looks organized and professional, and the eye follows one line while reading instead of getting lost.</p>
+  </section>
+
+  <section class="principle tilt" id="proximity">
+   <h2>Proximity</h2>
+   <p><strong>Meaning:</strong> Related items are placed close together, and unrelated items are placed farther apart.</p>
+   <p><strong>How to apply it:</strong></p>
+   <ul>
+    <li>Keep a heading and its description in one group.</li>
+    <li>Leave a larger gap between different groups.</li>
+    <li>Put a button near the text it belongs to.</li>
+   </ul>
+   <p><strong>Effect:</strong> The eye sees a few small groups instead of scattered items, so the page takes less effort to understand.</p>
+  </section>
+ </div>
+
+ <aside aria-labelledby="demo-h">
+  <h2 id="demo-h">Try it yourself</h2>
+  <p>This is a flyer for a school workshop. Click a principle to turn it off and see what happens.</p>
+  <div class="toggles" role="group" aria-label="Turn principles on or off">
+   <button type="button" data-k="c" aria-pressed="true">Contrast</button>
+   <button type="button" data-k="r" aria-pressed="true">Repetition</button>
+   <button type="button" data-k="a" aria-pressed="true">Alignment</button>
+   <button type="button" data-k="p" aria-pressed="true">Proximity</button>
+   <button type="button" class="all" id="reset">Turn all principles off</button>
+  </div>
+  <div class="flyer tilt" data-tilt="12" id="flyer" data-c="on" data-r="on" data-a="on" data-p="on">
+   <div class="g g1">
+    <h3>School Coding Workshop</h3>
+    <p class="sub">Learn the basics of HTML in one hour</p>
+   </div>
+   <div class="g g2">
+    <ul>
+     <li>Saturday, 10 AM</li>
+     <li>Computer lab</li>
+     <li>Free</li>
+    </ul>
+   </div>
+   <div class="g g3">
+    <p class="note">Please arrive ten minutes early</p>
+    <button type="button" tabindex="-1">Sign up now</button>
+   </div>
+  </div>
+  <p id="status" role="status" aria-live="polite"></p>
+ </aside>
+</main>
+
+<section class="eval" id="eval">
+ <h2>Impact on appearance and usability</h2>
+ <p>A summary of what each principle does, and what happens to the page when it is ignored.</p>
+ <div class="scroll">
+  <table>
+   <thead><tr><th>Principle</th><th>Effect on visual appearance</th><th>Effect on usability</th><th>When ignored</th></tr></thead>
+   <tbody>
+    <tr><td>Contrast</td><td>Gives the page a focal point and a clear hierarchy.</td><td>Makes the main heading and button easy to find.</td><td>Everything looks equally important, and users don't know where to start.</td></tr>
+    <tr><td>Repetition</td><td>Creates a unified identity and a consistent look.</td><td>Users learn how elements look once and predict how they behave.</td><td>The page looks like a collection of unrelated pieces, and users get distracted.</td></tr>
+    <tr><td>Alignment</td><td>Adds order and a professional feel.</td><td>Readers follow the text easily without losing their place.</td><td>The layout looks random, and the eye gets tired jumping around.</td></tr>
+    <tr><td>Proximity</td><td>Splits content into clear groups with white space between them.</td><td>Users see which items belong together at a glance.</td><td>It is hard to tell which button or text belongs to which topic.</td></tr>
+   </tbody>
+  </table>
+ </div>
+
+ <div class="conclusion">
+  <h2>Conclusion</h2>
+  <p>Applying the CRAP principles doesn't need complex tools, but it turns a page from scattered elements into a clear, organized design. Contrast directs attention, repetition unifies the look, alignment creates order, and proximity groups what belongs together. Together they improve both how a page looks and how easy it is to use.</p>
+ </div>
+</section>
+</div>
+
+<footer><div class="wrap">Grade 11 project · Programming and Artificial Intelligence · Project 10</div></footer>
+
+<script>
+(function(){
+  var flyer=document.getElementById('flyer');
+  var btns=[].slice.call(document.querySelectorAll('.toggles button[data-k]'));
+  var reset=document.getElementById('reset');
+  var status=document.getElementById('status');
+  var effects={
+    c:'Without contrast: everything looks alike, so the heading and button don\u2019t stand out.',
+    r:'Without repetition: each detail has a different style, so the flyer looks inconsistent.',
+    a:'Without alignment: items sit on different sides, so the eye has no line to follow.',
+    p:'Without proximity: all gaps are equal, so you can\u2019t tell which items belong together.'
+  };
+  function render(){
+    var off=[],on=0;
+    btns.forEach(function(b){
+      var k=b.dataset.k, active=b.getAttribute('aria-pressed')==='true';
+      flyer.dataset[k]=active?'on':'off';
+      if(active){on++}else{off.push(k)}
+    });
+    reset.textContent=on===0?'Turn all principles on':'Turn all principles off';
+    if(off.length===0){
+      status.textContent='All four principles applied: the flyer is clear, organized, and easy to read.';
+    }else if(off.length===4){
+      status.textContent='All principles off: the flyer is hard to read and gives the eye nowhere to start.';
+    }else{
+      status.textContent=off.map(function(k){return effects[k]}).join(' ');
+    }
+  }
+  btns.forEach(function(b){
+    b.addEventListener('click',function(){
+      b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');
+      render();
+    });
+  });
+  reset.addEventListener('click',function(){
+    var anyOn=btns.some(function(b){return b.getAttribute('aria-pressed')==='true'});
+    btns.forEach(function(b){b.setAttribute('aria-pressed',anyOn?'false':'true')});
+    render();
+  });
+  render();
+  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    [].slice.call(document.querySelectorAll('.tilt')).forEach(function(el){
+      var max=parseFloat(el.dataset.tilt||'5');
+      el.addEventListener('pointermove',function(e){
+        var r=el.getBoundingClientRect();
+        var x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+        el.style.setProperty('--ry',(x*max*2).toFixed(2)+'deg');
+        el.style.setProperty('--rx',(-y*max*2).toFixed(2)+'deg');
+      });
+      el.addEventListener('pointerleave',function(){
+        el.style.setProperty('--rx','0deg');
+        el.style.setProperty('--ry','0deg');
+      });
+    });
+  }
+})();
+</script>
+</body>
+</html>
